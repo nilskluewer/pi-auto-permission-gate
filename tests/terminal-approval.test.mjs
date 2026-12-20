@@ -183,6 +183,23 @@ test("short terminals keep the selected choice and risk visible before and after
 	}
 });
 
+test("resizing to a tiny viewport keeps the actionable selection on screen", () => {
+	const { component, ui, answers } = createComponent();
+	component.handleInput(DOWN);
+	for (const rows of [30, 6, 3, 12, 6]) {
+		ui.tui.terminal.rows = rows;
+		const lines = component.render(60);
+		assert.ok(lines.length <= rows - 2);
+		assert.ok(lines.includes("→ Yes"), `Yes must remain visible at ${rows} rows`);
+	}
+	keys(component, UP, UP);
+	assert.ok(component.render(60).includes("→ ▸ Command / inline code"));
+	keys(component, DOWN);
+	assert.ok(component.render(60).includes("→ No"));
+	keys(component, ENTER);
+	assert.deepEqual(answers, ["No"]);
+});
+
 test("injected bindings take precedence over the Space disclosure shortcut", () => {
 	const bindings = new KeybindingsManager(TUI_KEYBINDINGS, {
 		"tui.select.up": "k",

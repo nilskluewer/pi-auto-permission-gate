@@ -73,6 +73,14 @@ export function createApprovalComponent(
 			const summaryLimit = Math.min(4, Math.max(1, height - factLines.length - 5));
 			const lines = [...summary.slice(0, summaryLimit), ...factLines];
 			if (height >= 22) lines.push("", theme.fg("muted", "Details"));
+			if (lines.length + detailItems.length >= height) {
+				// The full menu would push the active row off screen. Keep that row before any context.
+				visibleItems = 1;
+				const focused = renderMenu([items[selectedIndex]], selectedIndex, 1, width);
+				return [...focused, ...factLines, ...summary.slice(0, summaryLimit)]
+					.slice(0, height)
+					.map((line) => truncateToWidth(line, Math.max(0, width)));
+			}
 			lines.push(...renderMenu(detailItems, 0, detailItems.length, width));
 			const separator =
 				height >= 22 ? ["", "Allow this command to run? (You can also answer in the browser queue.)"] : [];
