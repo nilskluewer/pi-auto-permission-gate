@@ -1,6 +1,6 @@
 # @nilskluewer/pi-auto-permission-gate
 
-A Pi extension that asks for confirmation before potentially destructive bash commands run.
+Add a Bash command approval gate to the Pi coding agent. Confirm or block potentially destructive shell commands before they run.
 
 The extension fails closed for matching commands when Pi has no user interface available.
 
