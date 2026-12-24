@@ -1,6 +1,6 @@
 {
 	"name": "@nilskluewer/pi-auto-permission-gate",
-	"version": "0.10.6",
+	"version": "0.10.7",
 	"description": "Bash command approval for the Pi coding agent: confirm or block potentially destructive shell commands before they run.",
 	"type": "module",
 	"keywords": [

@@ -1,5 +1,8 @@
 # @nilskluewer/pi-auto-permission-gate
 
+[![npm version](https://img.shields.io/npm/v/@nilskluewer/pi-auto-permission-gate?style=for-the-badge)](https://www.npmjs.com/package/@nilskluewer/pi-auto-permission-gate)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
 Add a Bash command approval gate to the Pi coding agent. Confirm or block potentially destructive shell commands before they run.
 
 The extension fails closed for matching commands when Pi has no user interface available.
