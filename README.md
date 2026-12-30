@@ -128,11 +128,11 @@ When the permission gate is enabled, it runs rule checks, a model-backed classif
 The permission gate is enabled by default.
 The first session after installation initializes the global setting (`autoModeEnabled` in `~/.pi/agent/permission-gate.json`) as enabled.
 
-Use `/automode-settings` as the central settings command.
+Use `/automode-settings` (or its alias `/permission-gate`) as the central settings command.
 With no arguments it opens the interactive settings page.
 In RPC mode it uses nested selection dialogs, while JSON and print modes retain the non-interactive status behavior.
 
-The same command also supports direct forms:
+Both commands support the same direct forms:
 
 ```text
 /automode-settings on|off|status
@@ -147,7 +147,7 @@ The same command also supports direct forms:
 /automode-settings statistics
 ```
 
-`/permission-gate on|off|status` and `/automode-settings on|off|status` control the same globally persisted permission gate switch.
+`/permission-gate` is an alias for `/automode-settings` and supports the same interactive settings page, completions, and direct subcommands.
 
 Auto-mode preferences are stored as a user-editable Markdown note file at `~/.pi/agent/automode-preferences.md`, or below `PI_CODING_AGENT_DIR` when that environment variable is set.
 Each non-empty note is injected into the classifier's system and user prompts as trusted user-authored policy.

@@ -329,3 +329,36 @@ test("wait and production settings persist, affect criticality, and statistics a
 		else process.env.PI_CODING_AGENT_DIR = previous;
 	}
 });
+
+test("/permission-gate aliases /automode-settings for UI, completions, and direct subcommands", async () => {
+	const globalModeState = { current: undefined };
+	const models = [{ provider: "vertex", id: "gemini/flash", name: "Gemini Flash", input: ["text"], reasoning: true }];
+	const harness = createHarness({
+		hasUI: true,
+		mode: "rpc",
+		models,
+		globalModeState,
+		selectResponses: ["Approval wait - 300 seconds", "600", "Cancel"],
+	});
+
+	await harness.startSession();
+	const gateCommand = harness.commands.get("permission-gate");
+	const settingsCommand = harness.commands.get("automode-settings");
+	assert.equal(gateCommand.description, settingsCommand.description);
+	assert.deepEqual(gateCommand.getArgumentCompletions("model "), settingsCommand.getArgumentCompletions("model "));
+	assert.deepEqual(
+		gateCommand.getArgumentCompletions("thinking ma"),
+		settingsCommand.getArgumentCompletions("thinking ma"),
+	);
+
+	await gateCommand.handler("", harness.context);
+	assert.equal(harness.selectCalls[0].title, "Permission Gate Settings");
+	assert.equal(globalModeState.current.approvalWaitSeconds, 600);
+
+	await gateCommand.handler("model vertex/gemini/flash", harness.context);
+	await gateCommand.handler("thinking medium", harness.context);
+	await gateCommand.handler("history 20", harness.context);
+	assert.deepEqual(globalModeState.current.classifierModel, { provider: "vertex", id: "gemini/flash" });
+	assert.equal(globalModeState.current.classifierThinkingLevel, "medium");
+	assert.equal(globalModeState.current.classifierHistoryMessages, 20);
+});
